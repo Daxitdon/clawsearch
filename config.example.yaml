@@ -1,0 +1,10 @@
+searxng_url: http://localhost:8888
+searxng_engines: bing,mojeek,duckduckgo
+search_region: US
+search_lang: en
+cache_dir: ~/.cache/clawsearch
+proxy:
+  host: null
+  port: null
+  username_env: PROXY_USERNAME
+  password_env: PROXY_PASSWORD

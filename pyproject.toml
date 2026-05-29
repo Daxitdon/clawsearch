@@ -1,0 +1,30 @@
+[project]
+name = "clawsearch"
+version = "0.1.0"
+description = "Agent-ready metasearch, Google-style fallback, and page extraction — self-hosted."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "httpx>=0.27",
+  "typer>=0.12",
+  "rich>=13.0",
+  "pydantic>=2.0",
+  "orjson>=3.10",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+search = ["ddgs>=9.0.0", "scrapling[fetchers]>=0.4.8"]
+extract = ["crawl4ai>=0.8.6"]
+dev = ["pytest>=8.0"]
+all = ["clawsearch[search,dev]"]
+
+[project.scripts]
+clawsearch = "clawsearch.cli:app"
+web-router = "clawsearch.cli:app"
+clawsearch-server = "clawsearch.server_main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
