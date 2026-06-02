@@ -7,10 +7,10 @@ from .router import WebRouter
 app = typer.Typer(help="ClawSearch local web search/fetch router")
 
 @app.command()
-def search(query: str, limit: int = 10, quality: str = typer.Option("auto", help="auto|broad|google"), proxy: bool = False, force: bool = False, allow_stale: bool = False, ttl_seconds: int | None = None, json_out: bool = typer.Option(False, "--json")):
+def search(query: str, limit: int = 10, quality: str = typer.Option("auto", help="auto|broad|google"), source: str | None = typer.Option(None, help="web|hn|github|reddit|producthunt|youtube"), freshness: str | None = typer.Option(None, help="1h|24h|7d|30d"), proxy: bool = False, force: bool = False, allow_stale: bool = False, ttl_seconds: int | None = None, json_out: bool = typer.Option(False, "--json")):
     """Search the web through routed providers."""
     router = WebRouter()
-    resp = asyncio.run(router.search(query, limit=limit, quality=quality, use_proxy=proxy, force=force, allow_stale=allow_stale, ttl_seconds=ttl_seconds))
+    resp = asyncio.run(router.search(query, limit=limit, quality=quality, use_proxy=proxy, force=force, allow_stale=allow_stale, ttl_seconds=ttl_seconds, freshness=freshness, source=None if source == "web" else source))
     if json_out:
         sys.stdout.write(json.dumps(resp.model_dump(), indent=2, ensure_ascii=False) + "\n")
         return

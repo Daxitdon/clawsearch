@@ -9,6 +9,8 @@ class SearchResult(BaseModel):
     rank: int
     source: str
     score: float | None = None
+    source_type: str | None = None
+    reject_reason: str | None = None
 
 class SearchResponse(BaseModel):
     query: str

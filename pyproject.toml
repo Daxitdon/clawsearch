@@ -12,13 +12,15 @@ dependencies = [
   "orjson>=3.10",
   "fastapi>=0.115",
   "uvicorn[standard]>=0.30",
+  "defusedxml>=0.7.1",
 ]
 
 [project.optional-dependencies]
 search = ["ddgs>=9.0.0", "scrapling[fetchers]>=0.4.8"]
-extract = ["crawl4ai>=0.8.6"]
+# Crawl4AI is intentionally not exposed as a project extra because current PyPI
+# versions conflict with Scrapling on lxml. Use the isolated worker env instead.
 dev = ["pytest>=8.0"]
-all = ["clawsearch[search,dev]"]
+all = ["ddgs>=9.0.0", "scrapling[fetchers]>=0.4.8", "pytest>=8.0"]
 
 [project.scripts]
 clawsearch = "clawsearch.cli:app"

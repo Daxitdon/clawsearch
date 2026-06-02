@@ -25,6 +25,7 @@ Search:
 3. DDGS fallback
 4. Scrapling direct for Google-style search
 5. Scrapling + proxy if direct is blocked/weak and proxy env exists
+6. Result quality pass: canonical URL dedupe, source-type classification, basic SEO/listicle rejection, quality score, and freshness filtering (`1h`, `24h`, `7d`, `30d`; X statuses use snowflake timestamps)
 
 Fetch:
 1. Scrapling HTTP fetch
@@ -61,6 +62,30 @@ curl -s http://localhost:8787/health
 curl -s http://localhost:8787/search \
   -H 'content-type: application/json' \
   -d '{"q":"site:github.com scrapling","quality":"google","limit":5}'
+
+curl -s http://localhost:8787/search \
+  -H 'content-type: application/json' \
+  -d '{"q":"site:x.com agent launch","quality":"broad","freshness":"7d","limit":5}'
+
+curl -s http://localhost:8787/search \
+  -H 'content-type: application/json' \
+  -d '{"q":"agent search","source":"hn","freshness":"7d","limit":5}'
+
+curl -s http://localhost:8787/search \
+  -H 'content-type: application/json' \
+  -d '{"q":"agent sdk","source":"github","freshness":"30d","limit":5}'
+
+curl -s http://localhost:8787/search \
+  -H 'content-type: application/json' \
+  -d '{"q":"agent search","source":"reddit","freshness":"7d","limit":5}'
+
+curl -s http://localhost:8787/search \
+  -H 'content-type: application/json' \
+  -d '{"q":"ai","source":"producthunt","freshness":"7d","limit":5}'
+
+curl -s http://localhost:8787/search \
+  -H 'content-type: application/json' \
+  -d '{"q":"ai agent tools","source":"youtube","limit":5}'
 ```
 
 API endpoints:
