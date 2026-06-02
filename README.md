@@ -96,6 +96,11 @@ API endpoints:
 - `POST /extract`
 - OpenAPI docs: `GET /docs`
 
+More docs:
+
+- [API reference](docs/api.md)
+- [Providers and routing](docs/providers.md)
+
 ## Docker Compose
 
 ```bash
