@@ -14,6 +14,8 @@ class SearchRequest(BaseModel):
     q: str = Field(..., description="Search query")
     limit: int = Field(10, ge=1, le=50)
     quality: Literal["auto", "broad", "google"] = "auto"
+    source: Literal["web", "hn", "github", "reddit", "producthunt", "youtube"] | None = None
+    freshness: Literal["1h", "24h", "7d", "30d"] | None = None
     proxy: bool = False
     force: bool = False
     allow_stale: bool = False
@@ -45,6 +47,8 @@ async def search(req: SearchRequest):
         force=req.force,
         allow_stale=req.allow_stale,
         ttl_seconds=req.ttl_seconds,
+        source=None if req.source == "web" else req.source,
+        freshness=req.freshness,
     )
     return resp.model_dump()
 
